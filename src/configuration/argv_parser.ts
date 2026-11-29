@@ -49,6 +49,22 @@ const ArgvParser = {
     return memo ? `${memo} and (${value})` : `(${value})`
   },
 
+  /**
+   * `--fail-fast` takes an optional count, but commander would otherwise read
+   * whatever follows it (such as a path) as that count. Mark it as having no
+   * count unless it is followed by a number.
+   */
+  normalizeFailFast(argv: string[]): string[] {
+    const endOfOptions = argv.indexOf('--')
+    return argv.map((arg, index) => {
+      if (arg !== '--fail-fast' || (endOfOptions !== -1 && index > endOfOptions)) {
+        return arg
+      }
+      const next = argv[index + 1]
+      return next !== undefined && /^-?\d+$/.test(next) ? arg : '--fail-fast=true'
+    })
+  },
+
   validateCountOption(value: string, optionName: string): number {
     const numericValue = parseInt(value, 10)
     if (Number.isNaN(numericValue) || numericValue < 0) {
@@ -82,7 +98,8 @@ const ArgvParser = {
       .option(
         '--fail-fast [NUMBER_OF_FAILURES]',
         'abort the run on first failure, or once the given number of test cases have failed',
-        (val) => ArgvParser.validateCountOption(val, '--fail-fast')
+        (val): boolean | number =>
+          val === 'true' ? true : ArgvParser.validateCountOption(val, '--fail-fast')
       )
       .option(
         '-f, --format <TYPE[:PATH]>',
@@ -178,7 +195,7 @@ const ArgvParser = {
       'For more details please visit https://github.com/cucumber/cucumber-js/blob/main/docs/cli.md'
     )
 
-    program.parse(argv)
+    program.parse(ArgvParser.normalizeFailFast(argv))
     const { config, i18nKeywords, i18nLanguages, profile, ...regularStuff }: IRawArgvOptions =
       program.opts()
     const configuration: Partial<IConfiguration> = regularStuff

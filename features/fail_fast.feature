@@ -119,3 +119,9 @@ Feature: Fail fast
       And scenario "Failing" has status "failed"
       And scenario "Passing" has status "skipped"
       And it fails
+
+    Scenario: a path after --fail-fast is not read as the number
+      When I run cucumber-js with `--fail-fast features/a.feature`
+      Then scenario "Failing 1" has status "failed"
+      And scenario "Passing 1" has status "skipped"
+      And it fails
