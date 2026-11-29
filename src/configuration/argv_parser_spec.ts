@@ -48,16 +48,23 @@ describe('ArgvParser', () => {
       })
     })
 
-    it('should handle a max failures count', () => {
-      const { configuration } = ArgvParser.parse([...baseArgv, '--max-failures', '10'])
+    it('should handle fail fast without a count', () => {
+      const { configuration } = ArgvParser.parse([...baseArgv, '--fail-fast'])
       expect(configuration).to.deep.eq({
-        maxFailures: 10,
+        failFast: true,
       })
     })
 
-    it('should reject an invalid max failures count', () => {
-      expect(() => ArgvParser.parse([...baseArgv, '--max-failures', '-1'])).to.throw(
-        '--max-failures must be a non negative integer'
+    it('should handle fail fast with a count', () => {
+      const { configuration } = ArgvParser.parse([...baseArgv, '--fail-fast', '10'])
+      expect(configuration).to.deep.eq({
+        failFast: 10,
+      })
+    })
+
+    it('should reject an invalid fail fast count', () => {
+      expect(() => ArgvParser.parse([...baseArgv, '--fail-fast', '-1'])).to.throw(
+        '--fail-fast must be a non negative integer'
       )
     })
   })

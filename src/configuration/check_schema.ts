@@ -6,8 +6,9 @@ const schema = yup.object().shape({
   backtrace: yup.boolean(),
   dryRun: yup.boolean(),
   exit: yup.boolean(),
-  failFast: yup.boolean(),
-  maxFailures: yup.number().integer().min(0),
+  failFast: yup.lazy((val) =>
+    typeof val === 'number' ? yup.number().integer().min(0) : yup.boolean()
+  ),
   format: yup
     .array()
     .of(

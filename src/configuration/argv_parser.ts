@@ -79,7 +79,11 @@ const ArgvParser = {
         '--exit, --force-exit',
         'force shutdown of the event loop when the test run has finished: cucumber will call process.exit'
       )
-      .option('--fail-fast', 'abort the run on first failure')
+      .option(
+        '--fail-fast [NUMBER_OF_FAILURES]',
+        'abort the run on first failure, or once the given number of test cases have failed',
+        (val) => ArgvParser.validateCountOption(val, '--fail-fast')
+      )
       .option(
         '-f, --format <TYPE[:PATH]>',
         'specify the output format, optionally supply PATH to redirect formatter output (repeatable).  Available formats:\n' +
@@ -107,11 +111,6 @@ const ArgvParser = {
         ArgvParser.collect
       )
       .option('--language <ISO 639-1>', 'provide the default language for feature files')
-      .option(
-        '--max-failures <NUMBER_OF_FAILURES>',
-        'abort the run once the given number of test cases have failed (default: 0, no limit)',
-        (val) => ArgvParser.validateCountOption(val, '--max-failures')
-      )
       .option(
         '--name <REGEXP>',
         'only execute the scenarios with name matching the expression (repeatable)',

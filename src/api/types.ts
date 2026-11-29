@@ -189,13 +189,7 @@ export interface IRunOptionsRuntime {
   /**
    * Stop running tests when a test fails
    */
-  failFast: boolean
-  /**
-   * Stop running tests once the given number of tests have failed (0 means no limit)
-   * @remarks
-   * Takes precedence over `failFast` when both are set.
-   */
-  maxFailures?: number
+  failFast: boolean | number
   /**
    * Filter out stack frames from Cucumber's code when formatting stack traces
    */

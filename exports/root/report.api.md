@@ -223,14 +223,13 @@ export enum HookTarget {
 export interface IConfiguration {
     backtrace: boolean;
     dryRun: boolean;
-    failFast: boolean;
+    failFast: boolean | number;
     forceExit: boolean;
     format: Array<string | [string, string?]>;
     formatOptions: JsonObject;
     import: string[];
     language: string;
     loader: string[];
-    maxFailures: number;
     name: string[];
     order: IPickleOrder;
     parallel: number;
