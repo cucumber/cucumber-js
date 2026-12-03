@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 Please see [CONTRIBUTING.md](./CONTRIBUTING.md) on how to contribute to Cucumber.
 
 ## [Unreleased]
+### Fixed
+- Preserve the failed step's error in `After` hooks when later steps are skipped ([#3029](https://github.com/cucumber/cucumber-js/issues/3029))
 
 ## [13.3.0] - 2026-10-05
 ### Added
