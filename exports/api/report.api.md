@@ -75,7 +75,7 @@ export type FormatterPluginContext<OptionsType> = {
 export interface IConfiguration {
     backtrace: boolean;
     dryRun: boolean;
-    failFast: boolean;
+    failFast: boolean | number;
     forceExit: boolean;
     format: Array<string | [string, string?]>;
     formatOptions: JsonObject;
@@ -236,7 +236,7 @@ export interface IRunOptionsPlugins {
 // @public
 export interface IRunOptionsRuntime {
     dryRun: boolean;
-    failFast: boolean;
+    failFast: boolean | number;
     filterStacktraces: boolean;
     parallel: number;
     retry: number;

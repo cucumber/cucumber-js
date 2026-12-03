@@ -189,7 +189,7 @@ export interface IRunOptionsRuntime {
   /**
    * Stop running tests when a test fails
    */
-  failFast: boolean
+  failFast: boolean | number
   /**
    * Filter out stack frames from Cucumber's code when formatting stack traces
    */
