@@ -232,6 +232,35 @@ describe('TestCaseRunner', () => {
         expect(afterStub).to.have.been.calledOnce()
         expect(afterStub.lastCall.firstArg.error).to.eq(error)
       })
+
+      it('preserves the error for After hooks when a later step is skipped', async () => {
+        const error = new Error('fail')
+        const skippedStep = sinon.stub()
+        const after = sinon.stub()
+        const supportCodeLibrary = buildSupportCodeLibrary(({ Given, After }) => {
+          Given('a failing step', () => {
+            throw error
+          })
+          Given('a skipped step', skippedStep)
+          After(after)
+        })
+        const {
+          gherkinDocument,
+          pickles: [pickle],
+        } = await parse({
+          data: ['Feature: a', 'Scenario: b', 'Given a failing step', 'And a skipped step'].join(
+            '\n'
+          ),
+          uri: 'a.feature',
+        })
+
+        const { result } = await testRunner({ gherkinDocument, pickle, supportCodeLibrary })
+
+        expect(result).to.eq(TestStepResultStatus.FAILED)
+        expect(skippedStep).not.to.have.been.called()
+        expect(after).to.have.been.calledOnce()
+        expect(after.firstCall.firstArg.error).to.eq(error)
+      })
     })
 
     describe('with an ambiguous step', () => {
