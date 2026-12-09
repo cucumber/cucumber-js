@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 Please see [CONTRIBUTING.md](./CONTRIBUTING.md) on how to contribute to Cucumber.
 
 ## [Unreleased]
+### Changed
+- Document the Node.js versions used for development and CI ([#3037](https://github.com/cucumber/cucumber-js/issues/3037))
 
 ## [13.3.0] - 2026-10-05
 ### Added
