@@ -59,6 +59,17 @@ export function retriesForPickle(pickle: Pickle, options: RuntimeOptions): numbe
   return 0
 }
 
+/**
+ * Number of failed test cases after which remaining test cases are skipped,
+ * or 0 for no limit. `failFast: true` is equivalent to a limit of 1.
+ */
+export function failureLimit(options: RuntimeOptions): number {
+  if (typeof options.failFast === 'number') {
+    return options.failFast
+  }
+  return options.failFast ? 1 : 0
+}
+
 export function shouldCauseFailure(status: TestStepResultStatus, options: RuntimeOptions): boolean {
   if (options.dryRun) {
     return false
