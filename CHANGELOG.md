@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 Please see [CONTRIBUTING.md](./CONTRIBUTING.md) on how to contribute to Cucumber.
 
 ## [Unreleased]
+### Added
+- Select scenarios by added Gherkin lines using `--changed-scenarios` ([usage](./docs/filtering.md#changed-scenarios))
 
 ## [13.3.0] - 2026-10-05
 ### Added

@@ -108,6 +108,10 @@ const ArgvParser = {
       )
       .option('--language <ISO 639-1>', 'provide the default language for feature files')
       .option(
+        '--changed-scenarios <PATCH>',
+        'only run scenarios with lines added in the specified Git patch'
+      )
+      .option(
         '--name <REGEXP>',
         'only execute the scenarios with name matching the expression (repeatable)',
         ArgvParser.collect

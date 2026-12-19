@@ -27,6 +27,7 @@ const schema = yup.object().shape({
     .noUnknown(false),
   import: yup.array().of(yup.string()),
   language: yup.string().oneOf(Object.keys(dialects)),
+  changedScenarios: yup.string(),
   name: yup.array().of(yup.string()),
   order: yup.string().matches(/^random:.*|random|defined$/),
   paths: yup.array().of(yup.string()),
