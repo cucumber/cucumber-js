@@ -9,7 +9,7 @@ Please see [CONTRIBUTING.md](./CONTRIBUTING.md) on how to contribute to Cucumber
 
 ## [Unreleased]
 ### Added
-- Select scenarios by added Gherkin lines using `--changed-scenarios` ([usage](./docs/filtering.md#changed-scenarios))
+- Select scenarios by added Gherkin lines using `--changed-scenarios` ([#3047](https://github.com/cucumber/cucumber-js/pull/3047))
 
 ## [13.3.0] - 2026-10-05
 ### Added
