@@ -222,6 +222,7 @@ export enum HookTarget {
 // @public
 export interface IConfiguration {
     backtrace: boolean;
+    changedScenarios?: string;
     dryRun: boolean;
     failFast: boolean;
     forceExit: boolean;

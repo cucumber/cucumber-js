@@ -11,6 +11,9 @@ export async function convertConfiguration(
       paths: flatConfiguration.paths,
       defaultDialect: flatConfiguration.language,
       names: flatConfiguration.name,
+      ...(flatConfiguration.changedScenarios !== undefined && {
+        changedScenarios: flatConfiguration.changedScenarios,
+      }),
       tagExpression: flatConfiguration.tags,
       order: flatConfiguration.order,
       shard: flatConfiguration.shard,
