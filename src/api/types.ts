@@ -316,8 +316,7 @@ export interface ISupportCodeLibrary {
  * mode, as parallel workers will each load the support code themselves anyway.
  */
 export type ISupportCodeCoordinatesOrLibrary =
-  | Partial<ISupportCodeCoordinates>
-  | ISupportCodeLibrary
+  Partial<ISupportCodeCoordinates> | ISupportCodeLibrary
 
 /**
  * Options for {@link runCucumber}
