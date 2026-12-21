@@ -224,7 +224,7 @@
   "dependencies": {
     "@cucumber/ci-environment": "15.1.0",
     "@cucumber/cucumber-expressions": "20.2.0",
-    "@cucumber/gherkin": "43.1.1",
+    "@cucumber/gherkin": "43.1.2",
     "@cucumber/gherkin-streams": "7.0.1",
     "@cucumber/gherkin-utils": "13.0.0",
     "@cucumber/html-formatter": "25.0.1",
