@@ -74,6 +74,7 @@ export type FormatterPluginContext<OptionsType> = {
 // @public
 export interface IConfiguration {
     backtrace: boolean;
+    changedScenarios?: string;
     dryRun: boolean;
     failFast: boolean;
     forceExit: boolean;
@@ -254,6 +255,7 @@ export interface IRunResult {
 
 // @public
 export interface ISourcesCoordinates {
+    changedScenarios?: string;
     defaultDialect: string;
     names: string[];
     order: IPickleOrder;

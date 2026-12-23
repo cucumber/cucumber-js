@@ -1,5 +1,8 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import PickleFilter from '../pickle_filter'
 import type { InternalPlugin } from '../plugin'
+import { changedScenarioFilter } from './changed_scenarios'
 import { orderPickles } from './order_pickles'
 
 export const filterPlugin: InternalPlugin = {
@@ -18,7 +21,12 @@ export const filterPlugin: InternalPlugin = {
         tagExpression: options.tagExpression,
       })
 
-      return allPickles.filter((pickle) => pickleFilter.matches(pickle))
+      const selected = allPickles.filter((pickle) => pickleFilter.matches(pickle))
+      if (options.changedScenarios === undefined) {
+        return selected
+      }
+      const patch = await readFile(path.resolve(environment.cwd, options.changedScenarios), 'utf8')
+      return selected.filter(await changedScenarioFilter(patch))
     })
 
     transform('pickles:order', async (unorderedPickles) => {

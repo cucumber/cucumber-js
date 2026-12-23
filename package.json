@@ -221,6 +221,9 @@
   "enginesTested": {
     "node": "22 || 24 || 26"
   },
+  "bundledDependencies": [
+    "@mattbusel/throng-review"
+  ],
   "dependencies": {
     "@cucumber/ci-environment": "15.1.0",
     "@cucumber/cucumber-expressions": "20.2.0",
@@ -233,6 +236,7 @@
     "@cucumber/messages": "35.0.0",
     "@cucumber/pretty-formatter": "4.3.0",
     "@cucumber/tag-expressions": "11.2.0",
+    "@mattbusel/throng-review": "git+https://github.com/Mattbusel/throng.git#fd6da3d9f99a845a6fd16a3b29255f2c13b6d314",
     "assertion-error-formatter": "^3.0.0",
     "cli-table3": "0.6.5",
     "commander": "^15.0.0",

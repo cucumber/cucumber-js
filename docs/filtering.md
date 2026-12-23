@@ -16,6 +16,31 @@ You can also specify a line within a file to target an individual scenario:
 
 This option is repeatable, so you can provide several values and they'll be combined.
 
+## Changed scenarios
+
+To focus a local run on edits to feature files, provide a Git patch from the
+same checkout. Generate the patch relative to the directory where you run
+Cucumber, with default prefixes and unquoted paths.
+
+```sh
+git -c core.quotePath=false diff --relative --default-prefix --output=changes.patch HEAD
+npx cucumber-js --changed-scenarios changes.patch
+```
+
+The configuration equivalent is `{ changedScenarios: 'changes.patch' }`.
+The example compares tracked files with HEAD. Substitute a merge base for HEAD
+to compare a branch.
+
+Cucumber selects a scenario when the patch adds or replaces its heading,
+tags, steps, step data or doc string content. Editing one Examples row selects
+that row. Editing an outline step or Examples header selects the corresponding
+examples. A changed Background step selects every scenario that uses it.
+Paths, line filters, names and tags still restrict the selection.
+
+This filter only considers added lines in `.feature` and `.feature.md` files.
+A patch containing only deletions, feature descriptions, or implementation
+changes may select no scenarios. Run the full suite to check those changes.
+
 ## Names
 
 You can specify a regular expression against which scenario names are tested to filter which should run:

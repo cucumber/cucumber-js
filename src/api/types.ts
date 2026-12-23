@@ -73,6 +73,10 @@ export interface ISourcesCoordinates {
    */
   names: string[]
   /**
+   * Path to a Git patch narrowing selection to changed Gherkin scenarios.
+   */
+  changedScenarios?: string
+  /**
    * Tag expression to filter which scenarios should be run
    */
   tagExpression: string
