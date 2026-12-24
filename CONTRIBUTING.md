@@ -15,7 +15,7 @@ To get a local development environment:
 
 - use [Git] to [fork and clone] the repo
 - If you're running Windows, make sure to enable [Developer Mode]
-- install [Node.Js](https://nodejs.org/en/)
+- install [Node.js](https://nodejs.org/en/) 22.x, 24.x, or 26.x, the versions exercised by CI (see `enginesTested.node` in `package.json`)
 - Make sure you have a recent version of `npm` installed: `npm install -g npm`
 - `npm install` - Install dependencies
 - `npm test` - Compile typescript and run the tests
