@@ -9,6 +9,9 @@ Please see [CONTRIBUTING.md](./CONTRIBUTING.md) on how to contribute to Cucumber
 
 ## [Unreleased]
 
+### Fixed
+- Clarify that `worldParameters` belongs inside a configuration profile ([#2317](https://github.com/cucumber/cucumber-js/issues/2317))
+
 ## [13.3.0] - 2026-10-05
 ### Added
 - Support steps with both a data table and a doc string ([#2967](https://github.com/cucumber/cucumber-js/pull/2967))
