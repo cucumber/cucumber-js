@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 Please see [CONTRIBUTING.md](./CONTRIBUTING.md) on how to contribute to Cucumber.
 
 ## [Unreleased]
+### Fixed
+- Reconsider idle workers when pending scenarios become eligible ([#3051](https://github.com/cucumber/cucumber-js/issues/3051))
 
 ## [13.3.0] - 2026-10-05
 ### Added

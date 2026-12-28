@@ -33,6 +33,22 @@ function getSetsOfPicklesRunningAtTheSameTime(envelopes: messages.Envelope[]): s
   return result
 }
 
+function getMaximumPicklesRunningAtTheSameTime(envelopes: messages.Envelope[]): number {
+  let currentRunningPickleIds: string[] = []
+  let maximum = 0
+  envelopes.forEach((envelope) => {
+    if (envelope.testCaseStarted != null) {
+      currentRunningPickleIds.push(envelope.testCaseStarted.id)
+      maximum = Math.max(maximum, currentRunningPickleIds.length)
+    } else if (envelope.testCaseFinished != null) {
+      currentRunningPickleIds = currentRunningPickleIds.filter(
+        (testCaseStartedId) => testCaseStartedId !== envelope.testCaseFinished?.testCaseStartedId
+      )
+    }
+  })
+  return maximum
+}
+
 /**
  * Returns any failed {@link message.TestCaseFinished} events that failed and will be retried.
  * @param envelopes The total envelopes for the run.
@@ -72,6 +88,10 @@ function getRetriesForScenario(envelopes: messages.Envelope[], scenarioName: str
 Then('no pickles run at the same time', function (this: World) {
   const actualSets = getSetsOfPicklesRunningAtTheSameTime(this.lastRun.envelopes)
   expect(actualSets).to.eql([])
+})
+
+Then('at least {int} pickles run at the same time', function (this: World, expected: number) {
+  expect(getMaximumPicklesRunningAtTheSameTime(this.lastRun.envelopes)).to.be.at.least(expected)
 })
 
 Then(
