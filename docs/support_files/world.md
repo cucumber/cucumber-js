@@ -71,8 +71,33 @@ Tests often require configuration and environment information. One of the most f
 
 The `worldParameters` configuration option allows you to provide this information to Cucumber. It takes the data in the form of an object literal, like this:
 
-- In a configuration file `{ worldParameters: { appUrl: 'http://localhost:3000/' } }`
-- On the CLI `$ cucumber-js --world-parameters '{"appUrl":"http://localhost:3000/"}'`
+In a configuration file, `worldParameters` has to be inside a profile. The syntax depends on the file format.
+
+JSON, YAML, and CommonJS files (`.json`, `.yaml`, `.yml`, `.cjs`, `.cts`, and `.js` loaded as CommonJS) put the default profile under the `default` key:
+
+```json
+{
+  "default": {
+    "worldParameters": { "appUrl": "http://localhost:3000/" }
+  }
+}
+```
+
+ES module files (`.mjs`, `.mts`, `.ts`, and `.js` loaded as ESM) use the default export as the default profile, so the option is written on that exported object:
+
+```javascript
+export default {
+  worldParameters: { appUrl: 'http://localhost:3000/' },
+}
+```
+
+A top-level `worldParameters` key in a JSON, YAML, or CommonJS file is treated as a profile named `worldParameters`, not as the option, and is ignored unless that profile is selected. See [Configuration files](../configuration.md#files) and [Profiles](../profiles.md).
+
+On the CLI:
+
+```shell
+cucumber-js --world-parameters '{"appUrl":"http://localhost:3000/"}'
+```
 
 This option is repeatable, so you can use it multiple times and the objects will be merged with the later ones taking precedence.
 
