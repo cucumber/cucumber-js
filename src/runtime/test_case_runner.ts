@@ -230,7 +230,7 @@ export default class TestCaseRunner {
     this.eventBroadcaster.emit('envelope', testCaseStarted)
     // used to determine whether a hook is a Before or After
     let didWeRunStepsYet = false
-    let error: unknown = false
+    let error: unknown
     for (const testStep of this.testCase.testSteps) {
       await this.aroundTestStep(testStep.id, async () => {
         if (doesHaveValue(testStep.hookId)) {
@@ -257,7 +257,9 @@ export default class TestCaseRunner {
           )
           const testStepResult = await this.runStep(pickleStep, testStep)
           didWeRunStepsYet = true
-          error = testStepResult.error
+          if ('error' in testStepResult) {
+            error = testStepResult.error
+          }
           return testStepResult.result
         }
       })
