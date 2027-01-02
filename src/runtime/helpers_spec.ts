@@ -2,7 +2,7 @@ import { expect } from 'chai'
 import { describe, it } from 'mocha'
 import { getPickleWithTags } from '../../test/gherkin_helpers'
 import { buildOptions } from '../../test/runtime_helpers'
-import { retriesForPickle } from './helpers'
+import { failureLimit, retriesForPickle } from './helpers'
 
 describe('Helpers', () => {
   describe('retriesForPickle', () => {
@@ -58,6 +58,24 @@ describe('Helpers', () => {
 
       // Assert
       expect(result).to.eql(0)
+    })
+  })
+
+  describe('failureLimit', () => {
+    it('returns 0 (no limit) by default', () => {
+      expect(failureLimit(buildOptions({}))).to.eql(0)
+    })
+
+    it('returns 1 if options.failFast is true', () => {
+      expect(failureLimit(buildOptions({ failFast: true }))).to.eql(1)
+    })
+
+    it('returns options.failFast if it is a number', () => {
+      expect(failureLimit(buildOptions({ failFast: 3 }))).to.eql(3)
+    })
+
+    it('returns 0 (no limit) if options.failFast is 0', () => {
+      expect(failureLimit(buildOptions({ failFast: 0 }))).to.eql(0)
     })
   })
 })

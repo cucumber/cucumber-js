@@ -38,7 +38,7 @@ export interface IConfiguration {
    * @default false
    * @see {@link https://github.com/cucumber/cucumber-js/blob/main/docs/fail_fast.md}
    */
-  failFast: boolean
+  failFast: boolean | number
   /**
    * Name/path and (optionally) output file path of each formatter to use
    *
