@@ -57,6 +57,7 @@ export type WorkerEvent = ReadyEvent | EnvelopeEvent | FinishedEvent
 
 export interface Phase<T extends WorkerCommand = WorkerCommand> {
   fill: () => T | undefined
+  fillIdle?: () => T | undefined
   next: (command: T, event: FinishedEvent) => T | undefined
   reject: (reason: unknown) => void
 }

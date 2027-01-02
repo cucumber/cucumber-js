@@ -192,8 +192,26 @@ export class WorkerThreadsAdapter implements RuntimeAdapter {
         if (nextCommand) {
           this.issueCommandToWorker(worker, nextCommand)
         }
+        this.fillIdleWorkers()
         break
       }
+    }
+  }
+
+  private fillIdleWorkers() {
+    const phase = this.phase
+    if (!phase?.fillIdle) {
+      return
+    }
+    for (const worker of this.workers) {
+      if (this.running.has(worker)) {
+        continue
+      }
+      const command = phase.fillIdle()
+      if (!command) {
+        break
+      }
+      this.issueCommandToWorker(worker, command)
     }
   }
 

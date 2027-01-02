@@ -67,3 +67,41 @@ Feature: Running scenarios in parallel with custom assignment
       | complex1, simple2 |
       | complex2, simple2 |
       | complex2, simple3 |
+
+  Scenario: idle workers are reconsidered when pending scenarios become eligible
+    Given a file named "features/step_definitions/cucumber_steps.js" with:
+      """
+      const {Given, setParallelCanAssign} = require('@cucumber/cucumber')
+
+      const isIsolated = (pickle) => pickle.tags.some((tag) => tag.name === '@isolated')
+
+      setParallelCanAssign((pickleInQuestion, picklesInProgress) => {
+        if (!isIsolated(pickleInQuestion)) {
+          return picklesInProgress.length === 0
+        }
+        return picklesInProgress.every(isIsolated)
+      })
+
+      Given('a short step', (done) => setTimeout(done, 300))
+      """
+    And a file named "features/a.feature" with:
+      """
+      Feature: reconsider idle workers
+        Scenario: blocking
+          Given a short step
+
+        @isolated
+        Scenario: isolated 1
+          Given a short step
+
+        @isolated
+        Scenario: isolated 2
+          Given a short step
+
+        @isolated
+        Scenario: isolated 3
+          Given a short step
+      """
+    When I run cucumber-js with `--parallel 3`
+    Then it passes
+    And at least 3 pickles run at the same time

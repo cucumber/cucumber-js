@@ -29,6 +29,10 @@ export class TestCasesPhase implements Phase<RunTestCaseCommand> {
     return this.select()
   }
 
+  fillIdle(): RunTestCaseCommand | undefined {
+    return this.select()
+  }
+
   next(command: RunTestCaseCommand, event: FinishedEvent): RunTestCaseCommand | undefined {
     if (!event.success) {
       this.failing = true
